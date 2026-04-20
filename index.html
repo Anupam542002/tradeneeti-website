@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tradeneeti Academy — Master the Markets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root{
+  --ink:#0b0d1a; --ink2:#111525; --ink3:#181d38; --ink4:#1e2444;
+  --white:#fff; --off:#f5f6fb;
+  --g:#1ac962; --gd:#13a34e; --gs:rgba(26,201,98,.1); --gb:rgba(26,201,98,.22);
+  --sl:#5e6680; --sl2:#8a91a8;
+  --br:rgba(255,255,255,.07); --brl:rgba(0,0,0,.09);
+  --display:'Bricolage Grotesque',sans-serif;
+  --body:'Plus Jakarta Sans',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:var(--white);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:var(--body);cursor:pointer;border:none;background:none}
+
+/* ─────────────────────────────────────────
+   REVEAL
+───────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rvl{opacity:0;transform:translateX(-24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rvr{opacity:0;transform:translateX(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in,.rvl.in,.rvr.in{opacity:1;transform:none}
+.d1{transition-delay:.06s!important}.d2{transition-delay:.13s!important}
+.d3{transition-delay:.20s!important}.d4{transition-delay:.27s!important}.d5{transition-delay:.34s!important}
+
+/* ─────────────────────────────────────────
+   LAYOUT
+───────────────────────────────────────── */
+.W{max-width:1160px;margin:0 auto;padding:0 20px}
+@media(min-width:768px){.W{padding:0 40px}}
+.sec{padding:64px 0}
+@media(min-width:768px){.sec{padding:96px 0}}
+.label{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--g);margin-bottom:.85rem}
+.label-d{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gd);margin-bottom:.85rem}
+h2{font-family:var(--display);font-size:clamp(1.75rem,4vw,2.75rem);
+  font-weight:800;line-height:1.08;letter-spacing:-.03em;
+  font-variation-settings:'wdth' 100}
+h2 em{font-style:normal;color:var(--g);font-weight:800}
+.sub{font-size:.95rem;font-weight:400;line-height:1.78;color:var(--sl2);max-width:500px}
+.tc{text-align:center}.tc .sub{margin:0 auto}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--br),transparent)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  font-family:var(--body);font-weight:700;border-radius:9px;
+  cursor:pointer;border:none;transition:all .2s var(--ease);line-height:1}
+.btn-g{background:var(--g);color:var(--ink)}
+.btn-g:hover{background:var(--gd);transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,201,98,.28)}
+.btn-o{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.22)}
+.btn-o:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.05)}
+.btn-od{background:transparent;color:var(--ink);border:1.5px solid rgba(0,0,0,.2)}
+.btn-od:hover{background:rgba(0,0,0,.06)}
+.btn-sm{font-size:.82rem;padding:.55rem 1.2rem}
+.btn-md{font-size:.9rem;padding:.75rem 1.7rem}
+.btn-lg{font-size:.98rem;padding:.9rem 2rem}
+.btn-xl{font-size:1rem;padding:1rem 2.2rem}
+
+/* ─────────────────────────────────────────
+   ANNOUNCEMENT BANNER
+───────────────────────────────────────── */
+#banner{background:var(--g);color:var(--ink);text-align:center;
+  font-size:.78rem;font-weight:600;padding:.5rem 1rem;
+  transition:transform .3s,opacity .3s}
+#banner a{color:var(--ink);text-decoration:underline}
+
+/* ─────────────────────────────────────────
+   NAV — mobile-first
+───────────────────────────────────────── */
+#nav{position:fixed;left:0;right:0;z-index:300;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  background:rgba(11,13,26,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--br);transition:top .3s}
+@media(min-width:768px){#nav{height:64px;padding:0 40px}}
+.nav-logo{font-family:var(--display);font-size:1.3rem;font-weight:800;
+  letter-spacing:-.03em;white-space:nowrap}
+@media(min-width:768px){.nav-logo{font-size:1.45rem}}
+.nav-logo span{color:var(--g)}
+.nav-links{display:none}
+@media(min-width:1024px){
+  .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+  .nav-links a{font-size:.83rem;font-weight:500;color:var(--sl2);transition:color .2s}
+  .nav-links a:hover{color:var(--white)}
+}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.nav-call{display:none}
+@media(min-width:768px){
+  .nav-call{display:inline-flex;font-size:.82rem;font-weight:500;color:var(--white);
+    padding:.45rem 1rem;border:1px solid var(--br);border-radius:7px;background:transparent;
+    transition:border-color .2s,background .2s}
+  .nav-call:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+}
+.nav-apply{font-size:.82rem;font-weight:700;background:var(--g);color:var(--ink);
+  padding:.45rem 1.1rem;border-radius:7px;border:none;
+  transition:background .2s,transform .15s;display:inline-block;white-space:nowrap}
+@media(min-width:768px){.nav-apply{font-size:.85rem;padding:.5rem 1.3rem}}
+.nav-apply:hover{background:var(--gd);transform:translateY(-1px)}
+.ham{display:flex;flex-direction:column;gap:5px;padding:6px;background:none;border:none;cursor:pointer}
+@media(min-width:1024px){.ham{display:none}}
+.ham span{display:block;width:20px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile drawer */
+#drawer{display:none;position:fixed;inset:0;z-index:250;
+  background:rgba(11,13,26,.98);backdrop-filter:blur(24px);
+  flex-direction:column;padding:80px 24px 32px;gap:0;overflow-y:auto}
+#drawer.open{display:flex}
+.drawer-link{font-size:1.1rem;font-weight:600;color:var(--white);padding:1rem 0;
+  border-bottom:1px solid var(--br);display:block;transition:color .2s}
+.drawer-link:hover,.drawer-link:active{color:var(--g)}
+.drawer-cta{margin-top:1.5rem;background:var(--g);color:var(--ink);
+  font-weight:800;font-size:1rem;text-align:center;padding:1rem;
+  border-radius:10px;display:block}
+.drawer-sub{font-size:.78rem;color:var(--sl);margin-top:.4rem;text-align:center}
+.drawer-close{position:absolute;top:18px;right:20px;
+  font-size:1.5rem;color:var(--sl2);background:none;border:none;cursor:pointer;padding:4px}
+
+/* ─────────────────────────────────────────
+   HERO — mobile-first
+───────────────────────────────────────── */
+.hero{padding:80px 0 48px;position:relative;overflow:hidden}
+@media(min-width:768px){.hero{padding:100px 0 64px}}
+@media(min-width:1024px){.hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 80px}}
+.hero-bg{position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 45%,rgba(26,201,98,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 70% at 5% 90%,rgba(26,201,98,.04) 0%,transparent 55%)}
+.hero-bg::before{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 80% 75% at 55% 50%,black 20%,transparent 85%)}
+.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:40px}
+@media(min-width:1024px){.hero-inner{flex-direction:row;align-items:center;gap:56px}}
+.hero-left{flex:1}
+.hero-right{flex:1}
+@media(max-width:1023px){.hero-right{display:none}}
+
+.hero-pill{display:inline-flex;align-items:center;gap:.45rem;
+  border:1px solid var(--gb);background:var(--gs);color:var(--g);
+  font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:.3rem .8rem;border-radius:100px;margin-bottom:1.2rem}
+.hero-pill::before{content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--g);animation:blink 2s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero h1{font-family:var(--display);font-size:clamp(2.4rem,7vw,3.9rem);
+  font-weight:800;line-height:1.04;letter-spacing:-.038em;margin-bottom:1.2rem;
+  font-variation-settings:'wdth' 100}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero-sub{font-size:.95rem;color:var(--sl2);line-height:1.78;
+  max-width:420px;margin-bottom:2rem;font-weight:400}
+@media(min-width:768px){.hero-sub{font-size:1rem;max-width:460px}}
+.hero-btns{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+@media(min-width:480px){.hero-btns{flex-direction:row;flex-wrap:wrap}}
+.hero-trust{display:flex;flex-wrap:wrap;gap:1rem;
+  padding-top:1.6rem;border-top:1px solid var(--br)}
+@media(min-width:600px){.hero-trust{gap:1.5rem}}
+.ts .v{font-family:var(--display);font-size:1.5rem;font-weight:800;
+  line-height:1;letter-spacing:-.03em}
+@media(min-width:600px){.ts .v{font-size:1.7rem}}
+.ts .v span{color:var(--g)}
+.ts .l{font-size:.65rem;color:var(--sl);margin-top:.18rem;
+  text-transform:uppercase;letter-spacing:.05em}
+.tsep{width:1px;height:32px;background:var(--br);flex-shrink:0;align-self:center}
+
+/* Hero visual card */
+.hcard{background:rgba(17,21,37,.88);border:1px solid var(--br);border-radius:16px;
+  padding:1.3rem;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04);
+  backdrop-filter:blur(20px)}
+.hcard-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.hch-t{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sl2)}
+.live{display:flex;align-items:center;gap:.32rem;font-size:.68rem;font-weight:700;color:var(--g)}
+.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g);animation:blink 1.5s infinite}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:.9rem}
+.met{background:rgba(255,255,255,.04);border:1px solid var(--br);border-radius:9px;padding:.75rem}
+.met .ml{font-size:.6rem;color:var(--sl);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.22rem}
+.met .mv{font-family:var(--display);font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.met .mv.g{color:var(--g)}
+.met .mc{font-size:.6rem;color:var(--g);margin-top:.12rem}
+.mchart{height:68px;margin-bottom:.9rem}
+.mchart svg{width:100%;height:100%}
+.mrows{display:flex;flex-direction:column;gap:.38rem}
+.mrow{display:flex;align-items:center;gap:.65rem;padding:.5rem .7rem;
+  background:rgba(255,255,255,.025);border-radius:8px;border:1px solid rgba(255,255,255,.04)}
+.mrow-ico{width:24px;height:24px;border-radius:6px;background:rgba(26,201,98,.1);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+.mrow-n{font-size:.72rem;color:var(--sl2);flex:1}
+.mtag{font-size:.6rem;font-weight:700;padding:.12rem .45rem;border-radius:100px}
+.t-done{background:rgba(26,201,98,.12);color:var(--g);border:1px solid var(--gb)}
+.t-live{background:rgba(255,200,0,.1);color:#f5c518;border:1px solid rgba(255,200,0,.2)}
+.t-next{background:rgba(255,255,255,.06);color:var(--sl2);border:1px solid var(--br)}
+/* Floating cards */
+.fc{position:absolute;background:rgba(11,13,26,.96);border:1px solid var(--br);
+  border-radius:12px;padding:.8rem .95rem;backdrop-filter:blur(20px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.fc1{bottom:-14px;left:-16px;min-width:155px}
+.fc2{top:-12px;right:-12px;min-width:168px}
+.fc-l{font-size:.6rem;color:var(--sl);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.22rem}
+.fc-v{font-family:var(--display);font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.fc-v.g{color:var(--g)}
+.fc-s{font-size:.62rem;color:var(--sl);margin-top:.12rem}
+.fc-b{display:inline-flex;align-items:center;gap:.3rem;margin-top:.3rem;
+  background:var(--gs);color:var(--g);font-size:.62rem;font-weight:700;
+  padding:.18rem .5rem;border-radius:100px;border:1px solid var(--gb)}
+
+/* ─────────────────────────────────────────
+   LOGOS
+───────────────────────────────────────── */
+.logos-bar{border-top:1px solid var(--br);border-bottom:1px solid var(--br);padding:28px 0}
+.logos-label{text-align:center;font-size:.66rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--sl);margin-bottom:1.4rem}
+.logos-row{display:flex;align-items:center;justify-content:center;
+  gap:1.5rem;flex-wrap:wrap}
+@media(min-width:768px){.logos-row{gap:2.5rem}}
+.lchip{font-size:.82rem;font-weight:700;letter-spacing:.04em;
+  color:rgba(255,255,255,.17);text-transform:uppercase;transition:color .2s}
+.lchip:hover{color:rgba(255,255,255,.4)}
+.sebi-pill{display:inline-flex;align-items:center;gap:.35rem;
+  background:var(--gs);border:1px solid var(--gb);padding:.28rem .85rem;
+  border-radius:100px;font-size:.68rem;font-weight:700;color:var(--g)}
+
+/* ─────────────────────────────────────────
+   STATS ROW (Scaler-style)
+───────────────────────────────────────── */
+.stats-sec{background:var(--ink3);border-top:1px solid var(--br);border-bottom:1px solid var(--br)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:768px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:28px 20px;text-align:center;
+  border-bottom:1px solid var(--br);border-right:1px solid var(--br)}
+@media(min-width:768px){
+  .stat{padding:40px 20px;border-bottom:none}
+  .stat:last-child{border-right:none}
+}
+.stat:nth-child(2n){border-right:none}
+@media(min-width:768px){.stat:nth-child(2n){border-right:1px solid var(--br)}}
+.stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+.stat-n{font-family:var(--display);font-size:clamp(1.9rem,5vw,2.7rem);
+  font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat-n span{color:var(--g)}
+.stat-d{font-size:.75rem;color:var(--sl2);margin-top:.35rem;line-height:1.4}
+
+/* ─────────────────────────────────────────
+   WHY SECTION
+───────────────────────────────────────── */
+.why-grid{display:flex;flex-direction:column;gap:40px}
+@media(min-width:1024px){.why-grid{flex-direction:row;align-items:center;gap:64px}}
+.why-left{flex:1}
+.why-right{flex:1}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:2rem}
+.wcard{background:rgba(255,255,255,.03);border:1px solid var(--br);border-radius:12px;
+  padding:1.2rem;transition:border-color .25s,background .25s,transform .25s;cursor:default}
+.wcard:hover{border-color:var(--gb);background:var(--gs);transform:translateY(-2px)}
+.wcard-ico{width:36px;height:36px;background:var(--ink3);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.8rem}
+.wcard h4{font-family:var(--display);font-size:.88rem;font-weight:700;
+  margin-bottom:.28rem;letter-spacing:-.01em}
+.wcard p{font-size:.75rem;color:var(--sl2);line-height:1.6}
+.why-img-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--br);
+  background:var(--ink3);position:relative}
+.why-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.why-ph{width:100%;aspect-ratio:4/5;
+  background:linear-gradient(160deg,#131a35,#1c2a48,#0f1828);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem}
+.why-ph .ico{font-size:3rem}
+.why-ph span{font-size:.75rem;color:var(--sl)}
+.why-stat{position:absolute;bottom:-16px;right:-16px;
+  background:var(--ink2);border:1px solid var(--br);border-radius:12px;
+  padding:.9rem 1.1rem;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.why-stat .big{font-family:var(--display);font-size:1.8rem;font-weight:800;
+  color:var(--g);letter-spacing:-.04em}
+.why-stat .sm{font-size:.68rem;color:var(--sl);margin-top:.15rem}
+
+/* ─────────────────────────────────────────
+   COURSES
+───────────────────────────────────────── */
+.cbg{background:var(--ink2)}
+.cgrid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2.5rem}
+@media(min-width:600px){.cgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.ccard{background:var(--ink);border:1px solid var(--br);border-radius:var(--r);
+  overflow:hidden;transition:transform .3s var(--ease),border-color .2s,box-shadow .3s}
+.ccard:hover{transform:translateY(-5px);border-color:var(--gb);box-shadow:0 24px 56px rgba(0,0,0,.45)}
+.cthumb{aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--ink3)}
+.cthumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ccard:hover .cthumb img{transform:scale(1.04)}
+.cph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.clv{position:absolute;top:10px;left:10px;font-size:.63rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;padding:.2rem .58rem;border-radius:100px}
+.lv-b{background:rgba(26,201,98,.15);color:var(--g);border:1px solid var(--gb)}
+.lv-i{background:rgba(255,180,0,.12);color:#f5c518;border:1px solid rgba(255,180,0,.2)}
+.lv-a{background:rgba(255,90,90,.12);color:#ff7070;border:1px solid rgba(255,90,90,.2)}
+.cbody{padding:1.3rem}
+.ccard h3{font-family:var(--display);font-size:.95rem;font-weight:700;
+  margin-bottom:.4rem;line-height:1.3;letter-spacing:-.01em}
+.ccard p{font-size:.78rem;color:var(--sl2);line-height:1.62;margin-bottom:1rem}
+.cmeta{display:flex;align-items:center;gap:.9rem;
+  font-size:.72rem;color:var(--sl);margin-bottom:1rem}
+.cfoot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:.85rem;border-top:1px solid var(--br)}
+.stars{color:var(--g);font-size:.72rem}
+.mentor-tag{font-size:.66rem;color:var(--sl);margin-top:2px}
+.enroll-btn{font-size:.76rem;font-weight:700;background:var(--gs);color:var(--g);
+  border:1px solid var(--gb);padding:.38rem .95rem;border-radius:7px;
+  cursor:pointer;transition:background .2s,color .2s}
+.enroll-btn:hover{background:var(--g);color:var(--ink)}
+
+/* ─────────────────────────────────────────
+   FOUNDER (after courses, light BG)
+───────────────────────────────────────── */
+.founder-sec{background:var(--off);color:var(--ink)}
+.founder-wrap{display:flex;flex-direction:column;gap:40px}
+@media(min-width:1024px){.founder-wrap{flex-direction:row;align-items:flex-start;gap:64px}}
+.founder-img-col{flex-shrink:0;width:100%}
+@media(min-width:1024px){.founder-img-col{width:340px}}
+.founder-img{border-radius:18px;overflow:hidden;
+  aspect-ratio:3/4;background:#e2e6f0;border:1px solid var(--brl);position:relative}
+.founder-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.founder-ph{width:100%;height:100%;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:.6rem;
+  background:linear-gradient(160deg,#dde3f0,#c8d0e8)}
+.founder-ph .big{font-size:4rem}
+.founder-ph span{font-size:.75rem;color:#6b748f}
+.fcard{position:absolute;bottom:0;left:0;right:0;
+  background:rgba(11,13,26,.92);backdrop-filter:blur(16px);
+  border-bottom-left-radius:18px;border-bottom-right-radius:18px;
+  padding:.9rem 1.2rem;border-top:1px solid rgba(255,255,255,.08)}
+.fcard .nm{font-family:var(--display);font-size:.95rem;font-weight:800;
+  letter-spacing:-.02em;color:var(--white)}
+.fcard .role{font-size:.7rem;color:var(--sl2);margin-top:.12rem}
+.fcard-tags{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.ftag{background:var(--gs);color:var(--g);font-size:.62rem;font-weight:700;
+  padding:.15rem .55rem;border-radius:100px;border:1px solid var(--gb)}
+
+.founder-right{flex:1}
+.founder-right .label-d{display:block}
+.f-qblock{background:var(--ink);border-radius:14px;padding:1.5rem 1.7rem;
+  margin:1.2rem 0 1.8rem;border:1px solid rgba(255,255,255,.06);position:relative}
+.f-qblock::before{content:'\201C';position:absolute;top:-.5rem;left:1.1rem;
+  font-family:var(--display);font-size:4rem;color:var(--g);line-height:1;opacity:.5}
+.f-qblock blockquote{font-family:var(--display);
+  font-size:clamp(1rem,2vw,1.4rem);font-weight:600;line-height:1.45;
+  color:var(--white);letter-spacing:-.02em;font-variation-settings:'wdth' 100;padding-top:.5rem}
+.founder-body{font-size:.88rem;line-height:1.82;color:#3a3f55;margin-bottom:1.8rem}
+.founder-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.fstat .v{font-family:var(--display);font-size:1.9rem;font-weight:800;
+  color:var(--gd);letter-spacing:-.04em;line-height:1}
+.fstat .d{font-size:.68rem;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-top:.18rem}
+.thoughts-title{font-family:var(--display);font-size:1.1rem;font-weight:700;
+  color:var(--ink);margin-bottom:.9rem;letter-spacing:-.02em}
+.thought-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tcard{background:var(--ink);border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;padding:1.1rem}
+.tcard .tco{font-size:1.2rem;margin-bottom:.5rem}
+.tcard h4{font-family:var(--display);font-size:.84rem;font-weight:700;
+  color:var(--white);margin-bottom:.28rem;letter-spacing:-.01em}
+.tcard p{font-size:.74rem;color:var(--sl2);line-height:1.58}
+
+/* ─────────────────────────────────────────
+   CURRICULUM
+───────────────────────────────────────── */
+.curr-wrap{display:flex;flex-direction:column;gap:48px}
+@media(min-width:1024px){.curr-wrap{flex-direction:row;align-items:start;gap:64px}}
+.curr-acc{flex:1.1}
+.curr-side{flex:.9}
+@media(min-width:1024px){.curr-side{position:sticky;top:90px}}
+.acc{display:flex;flex-direction:column;gap:.55rem}
+.ai{border:1px solid var(--br);border-radius:11px;overflow:hidden;transition:border-color .2s}
+.ai.open{border-color:var(--gb)}
+.ah{display:flex;align-items:center;gap:.85rem;padding:.95rem 1.1rem;
+  cursor:pointer;background:rgba(255,255,255,.02);transition:background .2s}
+.ah:hover,.ai.open .ah{background:var(--gs)}
+.an{min-width:26px;height:26px;border-radius:6px;
+  background:var(--ink3);border:1px solid var(--br);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:800;color:var(--sl2)}
+.ai.open .an{background:var(--g);color:var(--ink);border-color:transparent}
+.ai-info{flex:1}
+.at{font-family:var(--display);font-size:.86rem;font-weight:700;letter-spacing:-.01em}
+.aw{font-size:.68rem;color:var(--sl);margin-top:.1rem}
+.arr{color:var(--sl);font-size:.68rem;transition:transform .3s,color .2s}
+.ai.open .arr{transform:rotate(180deg);color:var(--g)}
+.ab{display:none;padding:.2rem 1.1rem .95rem 3.5rem}
+.ai.open .ab{display:block}
+.al{list-style:none}
+.al li{font-size:.78rem;color:var(--sl2);padding:.24rem 0 .24rem 1.1rem;
+  position:relative;line-height:1.5}
+.al li::before{content:'›';position:absolute;left:0;color:var(--g);font-size:.82rem}
+
+.dur-card{background:var(--gs);border:1px solid var(--gb);
+  border-radius:12px;padding:1.2rem;margin-bottom:1.3rem}
+.dur-card .dt{font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--g);margin-bottom:.35rem}
+.dur-card .dv{font-family:var(--display);font-size:1.9rem;font-weight:800;letter-spacing:-.04em}
+.dur-card .dd{font-size:.76rem;color:var(--sl2);margin-top:.18rem}
+.ppills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.pp{background:rgba(255,255,255,.04);border:1px solid var(--br);
+  border-radius:8px;padding:.45rem .85rem;font-size:.74rem;font-weight:500;
+  display:flex;align-items:center;gap:.32rem}
+.pp .pi{font-size:.8rem}
+
+/* ─────────────────────────────────────────
+   STUDENT TRANSFORMATIONS
+───────────────────────────────────────── */
+.tbg{background:var(--ink2)}
+.tgrid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2.5rem}
+@media(min-width:600px){.tgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.tgrid{grid-template-columns:repeat(3,1fr)}}
+.tcard2{background:var(--ink);border:1px solid var(--br);border-radius:var(--r);
+  padding:1.5rem;transition:transform .3s var(--ease),border-color .2s}
+.tcard2:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.14)}
+.tba{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.tbox{flex:1;padding:.55rem .65rem;border-radius:9px;font-size:.72rem;text-align:center}
+.tbox .lbl{font-size:.58rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;margin-bottom:.22rem;opacity:.6}
+.tb-b{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--sl2)}
+.tb-a{background:var(--gs);border:1px solid var(--gb);color:var(--g)}
+.tarr{font-size:.85rem;color:var(--sl);flex-shrink:0}
+.tq{font-size:.82rem;color:var(--sl2);line-height:1.7;font-style:italic;margin-bottom:1.1rem}
+.tq::before{content:'\201C';font-family:var(--display);font-size:1.8rem;color:var(--g);
+  line-height:0;vertical-align:-.5em;margin-right:.12rem}
+.tau{display:flex;align-items:center;gap:.65rem}
+.tav{width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.82rem;overflow:hidden}
+.tav img{width:100%;height:100%;object-fit:cover}
+.tn2{font-size:.82rem;font-weight:700}
+.tr{font-size:.68rem;color:var(--sl)}
+
+/* Video testimonials */
+.vgrid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2.2rem}
+@media(min-width:600px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.vcard{border-radius:var(--r);overflow:hidden;aspect-ratio:9/14;
+  position:relative;background:var(--ink3);border:1px solid var(--br);
+  cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.vcard:hover{transform:scale(1.025);box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.vgrad{position:absolute;inset:0}
+.vplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);
+  display:flex;align-items:center;justify-content:center;transition:background .2s}
+.vcard:hover .vplay{background:rgba(255,255,255,.25)}
+.vinfo{position:absolute;bottom:0;left:0;right:0;padding:1.1rem;
+  background:linear-gradient(0,rgba(0,0,0,.85),transparent)}
+.vname{font-family:var(--display);font-size:.87rem;font-weight:700}
+.vrole{font-size:.7rem;color:rgba(255,255,255,.6);margin-top:.12rem}
+
+/* ─────────────────────────────────────────
+   OFFICE TOUR
+───────────────────────────────────────── */
+.ovid{margin-top:2.5rem;border-radius:18px;overflow:hidden;
+  aspect-ratio:16/8;background:var(--ink3);border:1px solid var(--br);
+  position:relative;cursor:pointer}
+@media(min-width:768px){.ovid{aspect-ratio:16/7}}
+.oph{width:100%;height:100%;
+  background:linear-gradient(135deg,#0d1528,#16233d,#0f1e33);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+.oplay{width:64px;height:64px;border-radius:50%;
+  background:rgba(26,201,98,.15);border:2px solid var(--g);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s}
+.ovid:hover .oplay{background:rgba(26,201,98,.28);transform:scale(1.08)}
+.oover{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 2rem;
+  background:linear-gradient(0,rgba(0,0,0,.75),transparent)}
+.oover h3{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.oover p{font-size:.78rem;color:var(--sl2);margin-top:.28rem}
+
+/* ─────────────────────────────────────────
+   LIFE AT TRADENEETI
+───────────────────────────────────────── */
+.life-bg{background:var(--ink2)}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:2.5rem}
+@media(min-width:768px){.lgrid{grid-template-columns:repeat(3,1fr)}}
+.lcell{border-radius:var(--r);overflow:hidden;position:relative;
+  background:var(--ink3);border:1px solid var(--br)}
+.lcell.ltall{grid-row:span 2}
+.lcell.lwide{grid-column:span 2}
+@media(max-width:767px){.lcell.ltall,.lcell.lwide{grid-column:span 1;grid-row:span 1}}
+.lph{width:100%;min-height:160px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:.4rem;padding:1.5rem}
+@media(min-width:768px){.lph{min-height:200px}}
+.lph .lico{font-size:2.2rem}
+.lph .ltxt{font-size:.75rem;color:var(--sl);text-align:center}
+.lover{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.1rem;
+  background:linear-gradient(0,rgba(0,0,0,.82),transparent)}
+.lover h4{font-family:var(--display);font-size:.9rem;font-weight:700}
+.lover p{font-size:.7rem;color:rgba(255,255,255,.6);margin-top:.12rem}
+
+/* ─────────────────────────────────────────
+   COMPARISON TABLE
+───────────────────────────────────────── */
+.compare-bg{background:var(--ink3)}
+.ctbl-wrap{margin-top:2.5rem;border-radius:16px;overflow:hidden;
+  border:1px solid var(--br)}
+.ctbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ctbl{width:100%;border-collapse:collapse;min-width:540px}
+.ctbl thead tr{background:rgba(255,255,255,.04)}
+.ctbl th{padding:.85rem 1.1rem;text-align:left;font-size:.72rem;
+  font-weight:700;color:var(--sl2);letter-spacing:.04em;
+  text-transform:uppercase;border-bottom:1px solid var(--br)}
+.ctbl th:not(:first-child){text-align:center}
+.ctbl th.tn{color:var(--g)}
+.ctbl td{padding:.8rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:.8rem;color:var(--sl2)}
+.ctbl td:not(:first-child){text-align:center}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl tr:hover td{background:rgba(255,255,255,.015)}
+.chk{color:var(--g);font-size:.95rem;font-weight:700}
+.crs{color:var(--sl);opacity:.45}
+.feat-n{color:var(--white);font-weight:500;font-size:.82rem}
+
+/* ─────────────────────────────────────────
+   MENTORS
+───────────────────────────────────────── */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+@media(min-width:600px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.mgrid{grid-template-columns:repeat(5,1fr)}}
+.mcard{background:rgba(255,255,255,.025);border:1px solid var(--br);
+  border-radius:var(--r);padding:1.3rem .9rem;text-align:center;
+  transition:border-color .2s,transform .2s,background .2s}
+.mcard:hover{border-color:var(--gb);background:var(--gs);transform:translateY(-3px)}
+.mav{width:64px;height:64px;border-radius:50%;margin:0 auto .9rem;
+  overflow:hidden;background:var(--ink3);border:2px solid var(--br);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-size:1.2rem;font-weight:800;color:var(--ink)}
+.mav img{width:100%;height:100%;object-fit:cover}
+.mn{font-family:var(--display);font-size:.85rem;font-weight:700;
+  margin-bottom:.18rem;letter-spacing:-.01em}
+.mt{font-size:.66rem;color:var(--g);margin-bottom:.38rem}
+.ms{font-size:.7rem;color:var(--sl);line-height:1.4}
+.my{display:inline-block;margin-top:.5rem;
+  background:var(--ink3);border:1px solid var(--br);
+  border-radius:100px;padding:.16rem .55rem;font-size:.64rem;color:var(--sl2)}
+.cert-row{display:flex;justify-content:center;gap:.55rem;margin-top:2.2rem;flex-wrap:wrap}
+.cpill{background:var(--gs);border:1px solid var(--gb);
+  color:var(--g);font-size:.7rem;font-weight:700;padding:.28rem .85rem;border-radius:100px}
+
+/* ─────────────────────────────────────────
+   HOW IT WORKS
+───────────────────────────────────────── */
+.hiw-bg{background:var(--ink2)}
+.hiw-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  margin-top:3rem;position:relative}
+@media(min-width:1024px){
+  .hiw-grid{grid-template-columns:repeat(4,1fr);gap:0}
+  .hiw-grid::before{content:'';position:absolute;top:26px;left:12%;right:12%;
+    height:1px;background:linear-gradient(90deg,transparent,var(--gb) 20%,var(--gb) 80%,transparent);z-index:0}
+}
+.hstep{text-align:center;padding:0 1rem;position:relative;z-index:1}
+.hnum{width:52px;height:52px;border-radius:50%;margin:0 auto 1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink3);border:2px solid var(--gb);
+  font-family:var(--display);font-size:1.05rem;font-weight:800;color:var(--g)}
+.hstep h3{font-family:var(--display);font-size:.95rem;font-weight:700;
+  margin-bottom:.4rem;letter-spacing:-.01em}
+.hstep p{font-size:.76rem;color:var(--sl2);line-height:1.65}
+
+/* ─────────────────────────────────────────
+   DOWNLOAD BROCHURE (Scaler feature)
+───────────────────────────────────────── */
+.brochure-sec{background:linear-gradient(135deg,var(--ink3),var(--ink4))}
+.brochure-wrap{display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+@media(min-width:768px){.brochure-wrap{flex-direction:row;text-align:left;gap:48px}}
+.brochure-left{flex:1}
+.brochure-left h2{margin-bottom:.7rem}
+.brochure-left .sub{max-width:none}
+.brochure-right{display:flex;flex-direction:column;gap:.85rem;width:100%}
+@media(min-width:768px){.brochure-right{width:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}}
+.brochure-item{display:flex;align-items:center;gap:.75rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--br);
+  border-radius:10px;padding:.85rem 1.1rem;white-space:nowrap}
+.brochure-item .bico{font-size:1.4rem;flex-shrink:0}
+.brochure-item .btext h4{font-size:.85rem;font-weight:700}
+.brochure-item .btext p{font-size:.72rem;color:var(--sl2);margin-top:.1rem}
+
+/* ─────────────────────────────────────────
+   FAQ
+───────────────────────────────────────── */
+.faq-sec{background:var(--off);color:var(--ink)}
+.faq-inner{display:flex;flex-direction:column;gap:40px}
+@media(min-width:1024px){.faq-inner{flex-direction:row;gap:64px}}
+.faq-left{flex:0 0 auto;width:100%}
+@media(min-width:1024px){.faq-left{width:340px}}
+.faq-left .label-d{display:block}
+.faq-left h2{color:var(--ink);margin-bottom:.7rem}
+.faq-left .sub{color:#555;margin-bottom:1.8rem}
+.faq-cta{background:var(--ink);border-radius:14px;padding:1.6rem;text-align:center}
+.faq-cta h3{font-family:var(--display);font-size:1.1rem;font-weight:800;
+  margin-bottom:.45rem;letter-spacing:-.02em}
+.faq-cta p{font-size:.78rem;color:var(--sl2);margin-bottom:1rem}
+.faq-list{flex:1;display:flex;flex-direction:column;gap:.6rem}
+.fi{background:#fff;border:1px solid var(--brl);border-radius:11px;overflow:hidden}
+.fi.open{border-color:rgba(26,201,98,.3)}
+.fq{display:flex;align-items:center;justify-content:space-between;
+  padding:.95rem 1.1rem;cursor:pointer;font-size:.86rem;font-weight:600;
+  color:var(--ink);background:rgba(0,0,0,.02);transition:background .2s;gap:.9rem}
+.fq:hover,.fi.open .fq{background:rgba(26,201,98,.07)}
+.fqico{color:#999;font-size:1.2rem;flex-shrink:0;transition:transform .3s,color .2s;line-height:1}
+.fi.open .fqico{transform:rotate(45deg);color:var(--gd)}
+.fa{display:none;padding:0 1.1rem .95rem;font-size:.8rem;color:#555;line-height:1.75}
+.fi.open .fa{display:block}
+
+/* ─────────────────────────────────────────
+   FINAL CTA
+───────────────────────────────────────── */
+.cta-sec{text-align:center;padding:80px 0;position:relative;overflow:hidden}
+@media(min-width:768px){.cta-sec{padding:120px 0}}
+.cta-sec::before{content:'';position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);width:600px;height:450px;
+  background:radial-gradient(ellipse,rgba(26,201,98,.09),transparent 70%);pointer-events:none}
+.cta-sec h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.85rem}
+.cta-sec .sub{margin:0 auto 2.2rem;text-align:center}
+.cta-btns{display:flex;flex-direction:column;gap:.75rem;align-items:center}
+@media(min-width:480px){.cta-btns{flex-direction:row;justify-content:center;flex-wrap:wrap}}
+.cta-note{font-size:.72rem;color:var(--sl);margin-top:1.2rem}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer{background:var(--ink2);border-top:1px solid var(--br);padding:48px 0 24px}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2.5rem}
+@media(min-width:768px){.ft-grid{grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem}}
+.ftlogo{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem}
+.ftlogo span{color:var(--g)}
+.fttag{font-size:.78rem;color:var(--sl);line-height:1.65;max-width:220px}
+.ftcontact{margin-top:1rem}
+.ftcontact a{display:block;font-size:.76rem;color:var(--sl2);margin-bottom:.28rem;transition:color .2s}
+.ftcontact a:hover{color:var(--g)}
+.sebi-r{font-size:.72rem;color:var(--g);font-weight:700;margin-top:.35rem;display:block}
+.ftcol h5{font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--sl);margin-bottom:.9rem}
+.ftcol ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.ftcol a{font-size:.76rem;color:var(--sl2);transition:color .2s}
+.ftcol a:hover{color:var(--white)}
+.ft-disc{font-size:.66rem;color:var(--sl);line-height:1.65;
+  border-top:1px solid var(--br);padding-top:1.3rem;margin-bottom:1rem}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.ft-copy{font-size:.72rem;color:var(--sl)}
+
+/* ─────────────────────────────────────────
+   STICKY MOBILE CTA BAR
+───────────────────────────────────────── */
+.mob-cta-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:400;
+  padding:12px 16px;background:rgba(11,13,26,.96);backdrop-filter:blur(20px);
+  border-top:1px solid var(--br);gap:.6rem}
+@media(min-width:1024px){.mob-cta-bar{display:none}}
+.mob-cta-bar a:first-child{flex:1}
+.mob-cta-bar a:last-child{flex-shrink:0}
+.body-mb{padding-bottom:72px}
+@media(min-width:1024px){.body-mb{padding-bottom:0}}
+</style>
+</head>
+<body class="body-mb">
+
+<!-- BANNER -->
+<div id="banner">
+  🎓 Cohort 7 Enrollment Now Open — <a href="#cta">Apply Before Seats Fill</a> &nbsp;·&nbsp; SEBI: INH000013925
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Trade<span>neeti</span></a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#curriculum">Curriculum</a></li>
+    <li><a href="#mentors">Mentors</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+916206256034" class="nav-call">📞 Call Us</a>
+    <a href="#cta" class="nav-apply">Apply Now</a>
+    <button class="ham" id="ham" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- DRAWER -->
+<div id="drawer" role="dialog" aria-label="Navigation menu">
+  <button class="drawer-close" id="drawer-close" aria-label="Close">✕</button>
+  <a href="#courses" class="drawer-link" onclick="closeDr()">Courses</a>
+  <a href="#curriculum" class="drawer-link" onclick="closeDr()">Curriculum</a>
+  <a href="#founder" class="drawer-link" onclick="closeDr()">About Founder</a>
+  <a href="#mentors" class="drawer-link" onclick="closeDr()">Mentors</a>
+  <a href="#results" class="drawer-link" onclick="closeDr()">Student Results</a>
+  <a href="#compare" class="drawer-link" onclick="closeDr()">Why Tradeneeti</a>
+  <a href="#faq" class="drawer-link" onclick="closeDr()">FAQ</a>
+  <a href="tel:+916206256034" class="drawer-link" onclick="closeDr()">📞 +91 62062 56034</a>
+  <a href="#cta" class="drawer-cta" onclick="closeDr()">Apply for Cohort 7 →</a>
+  <p class="drawer-sub">SEBI Reg: INH000013925 · NISM Certified Faculty</p>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<div class="hero" style="margin-top:38px">
+  <div class="hero-bg"></div>
+  <div class="W hero-inner">
+    <div class="hero-left rv">
+      <div class="hero-pill">Cohort 7 Now Open</div>
+      <h1>Master The Markets<br>with <em>Structured</em><br>Education</h1>
+      <p class="hero-sub">India's most structured trading education — from market fundamentals to live algo trading, by SEBI registered & NISM certified professionals.</p>
+      <div class="hero-btns">
+        <a href="#cta" class="btn btn-g btn-lg">Apply Now <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 3.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#courses" class="btn btn-o btn-lg"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="7.5" cy="7.5" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 4.5l5 3-5 3V4.5z" fill="currentColor"/></svg> View Courses</a>
+      </div>
+      <div class="hero-trust">
+        <div class="ts"><div class="v">5,000<span>+</span></div><div class="l">Students</div></div>
+        <div class="tsep"></div>
+        <div class="ts"><div class="v">10<span>+</span></div><div class="l">Mentors</div></div>
+        <div class="tsep"></div>
+        <div class="ts"><div class="v">SEBI</div><div class="l">Registered</div></div>
+        <div class="tsep"></div>
+        <div class="ts"><div class="v">NISM</div><div class="l">Certified</div></div>
+      </div>
+    </div>
+    <div class="hero-right rv" style="transition-delay:.15s;position:relative">
+      <div class="hcard">
+        <div class="hcard-head"><span class="hch-t">Learning Dashboard</span><span class="live">Live</span></div>
+        <div class="metrics">
+          <div class="met"><div class="ml">Win Rate</div><div class="mv g">68%</div><div class="mc">↑ 12% this mo.</div></div>
+          <div class="met"><div class="ml">Risk:Reward</div><div class="mv">1:2.4</div><div class="mc" style="color:var(--sl)">Optimal</div></div>
+          <div class="met"><div class="ml">Modules</div><div class="mv">8<span style="font-size:.75rem;color:var(--sl)">/12</span></div><div class="mc">Active</div></div>
+        </div>
+        <div class="mchart"><svg viewBox="0 0 300 68" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(26,201,98,.28)"/><stop offset="100%" stop-color="rgba(26,201,98,0)"/></linearGradient></defs><path d="M0 58 Q25 53 44 46 Q74 36 94 40 Q124 44 144 30 Q174 14 204 18 Q234 22 259 10 L300 4 L300 68 L0 68 Z" fill="url(#cg)"/><path d="M0 58 Q25 53 44 46 Q74 36 94 40 Q124 44 144 30 Q174 14 204 18 Q234 22 259 10 L300 4" fill="none" stroke="#1ac962" stroke-width="2" stroke-linecap="round"/><circle cx="300" cy="4" r="4" fill="#1ac962"/></svg></div>
+        <div class="mrows">
+          <div class="mrow"><div class="mrow-ico">📈</div><span class="mrow-n">Technical Analysis</span><span class="mtag t-done">Done</span></div>
+          <div class="mrow"><div class="mrow-ico">🧠</div><span class="mrow-n">Market Psychology</span><span class="mtag t-live">Active</span></div>
+          <div class="mrow"><div class="mrow-ico">⚙️</div><span class="mrow-n">Strategy Building</span><span class="mtag t-next">Upcoming</span></div>
+        </div>
+      </div>
+      <div class="fc fc1"><div class="fc-l">Avg. P&L Improvement</div><div class="fc-v g">+₹38,400</div><div class="fc-s">Monthly after programme</div></div>
+      <div class="fc fc2"><div class="fc-l">Programme Rating</div><div class="fc-v">4.9 ★</div><div class="fc-b">✓ SEBI Registered</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div class="logos-bar">
+  <div class="W">
+    <div class="logos-label">Graduates featured in & working at</div>
+    <div class="logos-row">
+      <span class="lchip">Zerodha</span><span class="lchip">Motilal Oswal</span>
+      <span class="lchip">CNBC TV18</span><span class="lchip">Economic Times</span>
+      <span class="lchip">Upstox</span><span class="lchip">Mint</span>
+      <span class="sebi-pill">✓ SEBI Reg. INH000013925</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-sec">
+  <div class="W">
+    <div class="stats-grid">
+      <div class="stat rv d1"><div class="stat-n" data-val="5000" data-suf="+">5,000<span>+</span></div><div class="stat-d">Traders Trained Across India</div></div>
+      <div class="stat rv d2"><div class="stat-n" data-val="95" data-suf="%">95<span>%</span></div><div class="stat-d">Students Report Improved P&L</div></div>
+      <div class="stat rv d3"><div class="stat-n" data-val="10" data-suf="+">10<span>+</span></div><div class="stat-d">Institutional Strategies Taught</div></div>
+      <div class="stat rv d4"><div class="stat-n">₹38<span>K</span></div><div class="stat-d">Avg. Monthly P&L Gain After</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="W">
+    <div class="why-grid">
+      <div class="why-left rvl">
+        <span class="label">Why Choose Tradeneeti</span>
+        <h2>Everything you need<br>to trade <em>profitably</em></h2>
+        <p class="sub" style="margin-top:.65rem">Structured curriculum, live market sessions, and one-on-one mentorship — backed by SEBI registration and NISM certifications.</p>
+        <div class="why-feats">
+          <div class="wcard rv d1"><div class="wcard-ico">📋</div><h4>Structured Curriculum</h4><p>A proven path from equity basics to advanced algo trading — not random videos.</p></div>
+          <div class="wcard rv d2"><div class="wcard-ico">📡</div><h4>Live Trading Sessions</h4><p>Trade alongside SEBI registered experts in real-time market conditions daily.</p></div>
+          <div class="wcard rv d3"><div class="wcard-ico">🧠</div><h4>Trading Psychology</h4><p>Overcome fear, greed, and emotional decisions with proven mental frameworks.</p></div>
+          <div class="wcard rv d4"><div class="wcard-ico">⚙️</div><h4>Algo & Automation</h4><p>Build and run algo strategies with AI-powered signals for every trading style.</p></div>
+          <div class="wcard rv d3"><div class="wcard-ico">🛡️</div><h4>Risk Management</h4><p>Professional capital protection used by institutional traders.</p></div>
+          <div class="wcard rv d4"><div class="wcard-ico">🎓</div><h4>NISM Certified Faculty</h4><p>Learn from certified professionals with years of live market experience.</p></div>
+        </div>
+      </div>
+      <div class="why-right rvr" style="transition-delay:.1s;position:relative">
+        <div class="why-img-wrap">
+          <img src="https://www.tradeneetiacademy.com/Whyus02.jpg" alt="Tradeneeti live session" onerror="this.style.display='none'">
+          <div class="why-ph"><div class="ico">🏫</div><span>Add live session photo here</span></div>
+        </div>
+        <div class="why-stat"><div class="big">10+</div><div class="sm">Institutional strategies<br>in the curriculum</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- COURSES -->
+<section class="sec cbg" id="courses">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Our Courses</span>
+      <h2>Learn Trading at<br>Every <em>Level</em></h2>
+      <p class="sub" style="margin-top:.65rem">Beginner to advanced — live sessions, mentor access, and lifetime recordings included.</p>
+    </div>
+    <div class="cgrid">
+      <div class="ccard rv d1">
+        <div class="cthumb"><img src="https://www.tradeneetiacademy.com/Saurav sir (1).jpg" alt="Forex" onerror="this.style.display='none'"><div class="cph" style="background:linear-gradient(135deg,#0d1b2a,#1a2f4a)">💱</div><span class="clv lv-b">Beginner</span></div>
+        <div class="cbody"><h3>Forex — Art to Trade Currencies</h3><p>Learn how currency markets work, forex fundamentals, and start trading with solid risk management foundations.</p><div class="cmeta"><span>⏱ 20+ Hours</span><span>👥 1,500+ Students</span></div><div class="cfoot"><div><div class="stars">★★★★★</div><div class="mentor-tag">Mentor: Saurav Sir</div></div><a href="https://wa.me/916206256034?text=Interested in Forex course" target="_blank" class="enroll-btn">Enroll Now</a></div></div>
+      </div>
+      <div class="ccard rv d2">
+        <div class="cthumb"><img src="https://www.tradeneetiacademy.com/Chahat sir Final.jpg" alt="Fundamental" onerror="this.style.display='none'"><div class="cph" style="background:linear-gradient(135deg,#1a1400,#2e2400)">📊</div><span class="clv lv-i">Intermediate</span></div>
+        <div class="cbody"><h3>Investment with Fundamental Analysis</h3><p>Master financial statements, company valuation, and long-term investment strategies for consistent wealth creation.</p><div class="cmeta"><span>⏱ 35+ Hours</span><span>👥 1,200+ Students</span></div><div class="cfoot"><div><div class="stars">★★★★★</div><div class="mentor-tag">Mentor: Chahat Agrawal</div></div><a href="https://wa.me/916206256034?text=Interested in Fundamental Analysis" target="_blank" class="enroll-btn">Enroll Now</a></div></div>
+      </div>
+      <div class="ccard rv d3">
+        <div class="cthumb"><img src="https://www.tradeneetiacademy.com/sachin sir.jpg" alt="Options" onerror="this.style.display='none'"><div class="cph" style="background:linear-gradient(135deg,#1a0005,#2e000d)">📈</div><span class="clv lv-a">Advanced</span></div>
+        <div class="cbody"><h3>Technical Analysis & Option Selling</h3><p>Advanced options strategies, Greeks, spreads, and hedging. Institutional-level techniques for professional traders.</p><div class="cmeta"><span>⏱ 40+ Hours</span><span>👥 800+ Students</span></div><div class="cfoot"><div><div class="stars">★★★★★</div><div class="mentor-tag">Mentor: Sachin Birla</div></div><a href="https://wa.me/916206256034?text=Interested in Options Selling" target="_blank" class="enroll-btn">Enroll Now</a></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem"><a href="https://www.tradeneetiacademy.com/courses" target="_blank" class="btn btn-o btn-md" style="display:inline-flex">View All Courses →</a></div>
+  </div>
+</section>
+
+<!-- FOUNDER (after courses as requested) -->
+<section class="sec founder-sec" id="founder">
+  <div class="W">
+    <div class="founder-wrap">
+      <div class="founder-img-col rvl">
+        <div class="founder-img">
+          <img src="https://www.tradeneetiacademy.com/Parasmsir.png" alt="Param Sir — Founder, Tradeneeti" onerror="this.style.display='none';this.parentNode.querySelector('.founder-ph').style.display='flex'">
+          <div class="founder-ph" style="display:none"><div class="big">👤</div><span>Replace with Param Sir's photo</span></div>
+          <div class="fcard">
+            <div class="nm">Param Sir</div>
+            <div class="role">Founder & Head Mentor — Tradeneeti Academy</div>
+            <div class="fcard-tags">
+              <span class="ftag">10+ Yrs Experience</span>
+              <span class="ftag">SEBI Registered</span>
+              <span class="ftag">NISM Certified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="founder-right rvr" style="transition-delay:.1s">
+        <span class="label-d">Founder's Message</span>
+        <h2 style="color:var(--ink)">A message from<br><em style="color:var(--gd)">Param Sir</em></h2>
+        <div class="f-qblock">
+          <blockquote>"Trading is not about luck — it's about a structured process, practiced consistently with discipline."</blockquote>
+        </div>
+        <p class="founder-body">I started Tradeneeti because I saw too many retail traders losing money — not from lack of effort, but from lack of proper education. After 10+ years in the markets, I knew what separates profitable traders from struggling ones: <strong>structure</strong>.<br><br>Everything we teach at Tradeneeti comes from real market experience. Our curriculum is built around the same principles I use in my own trading — tested, refined, and proven over thousands of live trades. We don't teach shortcuts. We teach the craft.</p>
+        <div class="founder-stats">
+          <div class="fstat"><div class="v">10+</div><div class="d">Years Trading</div></div>
+          <div class="fstat"><div class="v">5,000+</div><div class="d">Students</div></div>
+          <div class="fstat"><div class="v">SEBI</div><div class="d">Registered</div></div>
+        </div>
+        <p class="thoughts-title">What I believe about trading:</p>
+        <div class="thought-grid">
+          <div class="tcard rv d1"><div class="tco">📐</div><h4>Process over profit</h4><p>Follow your system every time. Profits are the outcome of a good process — not the goal itself.</p></div>
+          <div class="tcard rv d2"><div class="tco">🛡️</div><h4>Protect capital first</h4><p>The trader who survives losses lives to compound wins. Risk management is everything.</p></div>
+          <div class="tcard rv d3"><div class="tco">📚</div><h4>Education is the edge</h4><p>Markets reward those who understand them deeply. Knowledge is the only durable advantage.</p></div>
+          <div class="tcard rv d4"><div class="tco">🧠</div><h4>Mind over market</h4><p>Your biggest enemy in trading is yourself. Master your psychology and the charts become secondary.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="sec" id="curriculum">
+  <div class="W">
+    <div class="curr-wrap">
+      <div class="curr-acc rvl">
+        <span class="label" style="display:block;margin-bottom:.9rem">Full Curriculum</span>
+        <div class="acc">
+          <div class="ai open" onclick="toggleAcc(this)"><div class="ah"><div class="an">01</div><div class="ai-info"><div class="at">Foundations of Financial Markets</div><div class="aw">Weeks 1–3 · Beginner</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>How stock markets, indices & exchanges work</li><li>Understanding order types, bid-ask spread, liquidity</li><li>Introduction to Equity, F&O, Commodities, Forex</li><li>Demat & trading account setup, broker selection</li><li>SEBI regulations and compliance basics</li></ul></div></div>
+          <div class="ai" onclick="toggleAcc(this)"><div class="ah"><div class="an">02</div><div class="ai-info"><div class="at">Technical Analysis Mastery</div><div class="aw">Weeks 4–7 · Intermediate</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>Candlestick patterns & price action reading</li><li>Support, resistance, supply & demand zones</li><li>Moving averages, RSI, MACD, Bollinger Bands</li><li>Multi-timeframe confluence analysis</li><li>Volume analysis & market structure</li></ul></div></div>
+          <div class="ai" onclick="toggleAcc(this)"><div class="ah"><div class="an">03</div><div class="ai-info"><div class="at">Options Trading — Basics to Advanced</div><div class="aw">Weeks 8–11 · Intermediate–Advanced</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>Options fundamentals: calls, puts, premiums</li><li>Greeks: Delta, Theta, Vega, Gamma</li><li>Option selling: straddles, strangles, condors</li><li>Hedging portfolio with options</li><li>Weekly expiry income strategies</li></ul></div></div>
+          <div class="ai" onclick="toggleAcc(this)"><div class="ah"><div class="an">04</div><div class="ai-info"><div class="at">Risk Management & Capital Protection</div><div class="aw">Weeks 12–14 · All Levels</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>Position sizing: fixed %, Kelly criterion</li><li>Stop-loss strategies and trailing stops</li><li>Risk:reward ratios and expectancy calculation</li><li>Portfolio heat and drawdown management</li></ul></div></div>
+          <div class="ai" onclick="toggleAcc(this)"><div class="ah"><div class="an">05</div><div class="ai-info"><div class="at">Algo Trading & Trade Automation</div><div class="aw">Weeks 15–17 · Advanced</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>Introduction to algorithmic trading systems</li><li>Building & backtesting your own algo strategy</li><li>AI-powered signals and automation tools</li><li>Paper trading → live trading transition</li></ul></div></div>
+          <div class="ai" onclick="toggleAcc(this)"><div class="ah"><div class="an">06</div><div class="ai-info"><div class="at">Psychology & Live Graduation</div><div class="aw">Weeks 18–20 · All Levels</div></div><div class="arr">▾</div></div><div class="ab"><ul class="al"><li>Cognitive biases: loss aversion, FOMO, overconfidence</li><li>Building a process-over-outcome mindset</li><li>Live trade reviews with mentors</li><li>Graduation: live trading simulation & review</li></ul></div></div>
+        </div>
+      </div>
+      <div class="curr-side rvr" style="transition-delay:.1s">
+        <span class="label">Programme Structure</span>
+        <h2>Structured for<br><em>real results</em></h2>
+        <p class="sub" style="margin:.65rem 0 1.5rem">20 weeks of progressive learning — built around live markets, not just theory.</p>
+        <div class="dur-card"><div class="dt">Programme Duration</div><div class="dv">20 Weeks</div><div class="dd">6 modules · Beginner to Advanced</div></div>
+        <div class="ppills">
+          <div class="pp"><span class="pi">📡</span>3× Live Classes/Week</div>
+          <div class="pp"><span class="pi">🧑‍🏫</span>1:1 Mentorship</div>
+          <div class="pp"><span class="pi">🤝</span>Lifetime Community</div>
+          <div class="pp"><span class="pi">📝</span>12+ Assignments</div>
+          <div class="pp"><span class="pi">🎬</span>2yr Recording Access</div>
+          <div class="pp"><span class="pi">📱</span>WhatsApp Support</div>
+          <div class="pp"><span class="pi">⚙️</span>Algo Tools Included</div>
+          <div class="pp"><span class="pi">🏆</span>Completion Certificate</div>
+        </div>
+        <a href="#cta" class="btn btn-g btn-md" style="width:100%;margin-top:.5rem">Apply for Cohort 7 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- STUDENT RESULTS -->
+<section class="sec tbg" id="results">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Student Transformations</span>
+      <h2>Real Traders,<br>Real <em>Results</em></h2>
+      <p class="sub" style="margin-top:.65rem">From absolute beginners to consistently profitable — our students' journeys speak louder than any claim.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tcard2 rv d1">
+        <div class="tba"><div class="tbox tb-b"><div class="lbl">Before</div>Random trades, no system</div><div class="tarr">→</div><div class="tbox tb-a"><div class="lbl">After</div>Profitable 3 months straight</div></div>
+        <p class="tq">Tradeneeti completely changed how I approach the market. I stopped gambling and started trading with a real system. The risk module alone was worth 10x the fee.</p>
+        <div class="tau"><div class="tav" style="background:linear-gradient(135deg,#1ac962,#0d8f3f);color:#0b0d1a"><img src="https://www.tradeneetiacademy.com/Ashmit1.png" alt="" onerror="this.style.display='none';this.parentNode.textContent='A'"></div><div><div class="tn2">Ashmit Raj</div><div class="tr">Independent Trader · Cohort 5</div></div></div>
+      </div>
+      <div class="tcard2 rv d2">
+        <div class="tba"><div class="tbox tb-b"><div class="lbl">Before</div>No strategy, followed tips</div><div class="tarr">→</div><div class="tbox tb-a"><div class="lbl">After</div>₹45K monthly from own setups</div></div>
+        <p class="tq">The structured curriculum gave me confidence I never had. I now have my own backtested strategy and stick to it. Live market sessions were absolutely invaluable.</p>
+        <div class="tau"><div class="tav" style="background:linear-gradient(135deg,#3a86ff,#1a56db);color:#fff"><img src="https://www.tradeneetiacademy.com/Priyadi.png" alt="" onerror="this.style.display='none';this.parentNode.textContent='P'"></div><div><div class="tn2">Priya Upadhyay</div><div class="tr">Singh Trading Co. · Cohort 4</div></div></div>
+      </div>
+      <div class="tcard2 rv d3">
+        <div class="tba"><div class="tbox tb-b"><div class="lbl">Before</div>5 years of break-even trading</div><div class="tarr">→</div><div class="tbox tb-a"><div class="lbl">After</div>Consistent 18% monthly returns</div></div>
+        <p class="tq">I wish I had found Tradeneeti 5 years ago. The psychology section helped me identify every destructive pattern I had. My trading is unrecognisable from before.</p>
+        <div class="tau"><div class="tav" style="background:linear-gradient(135deg,#f7b731,#e67e22);color:#0b0d1a"><img src="https://www.tradeneetiacademy.com/jija.jpg" alt="" onerror="this.style.display='none';this.parentNode.textContent='V'"></div><div><div class="tn2">Varun Kumar</div><div class="tr">Capital Finance · Cohort 6</div></div></div>
+      </div>
+    </div>
+    <!-- Video testimonials -->
+    <div style="margin-top:3rem">
+      <div class="tc rv"><span class="label">Success Stories</span><h2>Hear it from our <em>students</em></h2></div>
+      <div class="vgrid">
+        <div class="vcard rv d1"><div class="vgrad" style="background:linear-gradient(135deg,#0d1a30,#1a2e48)"></div><div class="vplay"><svg width="14" height="14" viewBox="0 0 14 14" fill="white" style="margin-left:2px"><path d="M3 2l9 5-9 5V2z"/></svg></div><div class="vinfo"><div class="vname">Priya Upadhyay</div><div class="vrole">3× ROI in 6 months</div></div></div>
+        <div class="vcard rv d2"><div class="vgrad" style="background:linear-gradient(135deg,#0d2130,#1a3245)"></div><div class="vplay"><svg width="14" height="14" viewBox="0 0 14 14" fill="white" style="margin-left:2px"><path d="M3 2l9 5-9 5V2z"/></svg></div><div class="vinfo"><div class="vname">Ashmit Raj</div><div class="vrole">Profitable 4 months straight</div></div></div>
+        <div class="vcard rv d3"><div class="vgrad" style="background:linear-gradient(135deg,#1a2200,#2a3500)"></div><div class="vplay"><svg width="14" height="14" viewBox="0 0 14 14" fill="white" style="margin-left:2px"><path d="M3 2l9 5-9 5V2z"/></svg></div><div class="vinfo"><div class="vname">Varun Kumar</div><div class="vrole">Portfolio +68% YoY</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFICE TOUR -->
+<section class="sec" id="office">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Our Space</span>
+      <h2>Take a Tour of the<br><em>Tradeneeti</em> Campus</h2>
+      <p class="sub" style="margin-top:.65rem">Live trading desks, market screens, mentorship rooms, and a collaborative community — built for serious traders.</p>
+    </div>
+    <div class="ovid rv" onclick="playOffice(this)">
+      <div class="oph" id="office-ph"><div class="oplay"><svg width="22" height="22" viewBox="0 0 22 22" fill="white"><path d="M7 4.5v13L18 11 7 4.5z"/></svg></div><span style="font-size:.8rem;color:var(--sl2)">▶ Play Office Tour Video</span><!-- Replace with your YouTube embed or add poster image --></div>
+      <div class="oover"><h3>Inside Tradeneeti Academy</h3><p>Live trading floors · Mentorship rooms · Student community · Bihar's leading trading institute</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- LIFE AT TRADENEETI -->
+<section class="sec life-bg" id="life">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Life at Tradeneeti</span>
+      <h2>More than a course —<br>a <em>community</em></h2>
+      <p class="sub" style="margin-top:.65rem">From live trade sessions to market events and alumni meetups — Tradeneeti is immersive and energising.</p>
+    </div>
+    <div class="lgrid rv">
+      <div class="lcell ltall"><div class="lph" style="background:linear-gradient(160deg,#0d1a2e,#1a2e48);min-height:280px"><div class="lico">📡</div><div class="ltxt">Live Trading Floor<br><small style="opacity:.6">Replace with photo</small></div></div><div class="lover"><h4>Live Market Sessions</h4><p>Trade daily alongside mentors</p></div></div>
+      <div class="lcell"><div class="lph" style="background:linear-gradient(135deg,#1a2e00,#2a4500)"><div class="lico">🎯</div><div class="ltxt">Strategy Reviews<br><small style="opacity:.6">Replace with photo</small></div></div><div class="lover"><h4>Weekly Strategy Reviews</h4><p>Group trade analysis every week</p></div></div>
+      <div class="lcell"><div class="lph" style="background:linear-gradient(135deg,#1a0020,#2a0035)"><div class="lico">🏆</div><div class="ltxt">Trading Competitions<br><small style="opacity:.6">Replace with photo</small></div></div><div class="lover"><h4>Monthly Competitions</h4><p>Simulated market battle events</p></div></div>
+      <div class="lcell lwide"><div class="lph" style="background:linear-gradient(135deg,#1a1800,#2e2a00)"><div class="lico">👥</div><div class="ltxt">Community & alumni<br><small style="opacity:.6">Replace with group photo</small></div></div><div class="lover"><h4>Trader Community</h4><p>5,000+ alumni · Lifetime access · Active WhatsApp groups</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="sec compare-bg" id="compare">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Why Tradeneeti Wins</span>
+      <h2>Us vs.<br><em>Other Courses</em></h2>
+      <p class="sub" style="margin-top:.65rem">Not all trading education is equal. Here's what makes Tradeneeti stand apart from generic courses.</p>
+    </div>
+    <div class="ctbl-wrap rv">
+      <div class="ctbl-scroll">
+        <table class="ctbl">
+          <thead><tr><th style="width:36%">Feature</th><th class="tn">Tradeneeti</th><th>YouTube Courses</th><th>Other Paid Courses</th></tr></thead>
+          <tbody>
+            <tr><td class="feat-n">SEBI Registered</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td><span class="crs">✗</span></td></tr>
+            <tr><td class="feat-n">NISM Certified Mentors</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td>Rarely</td></tr>
+            <tr><td class="feat-n">Daily Live Trading Sessions</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td>Sometimes</td></tr>
+            <tr><td class="feat-n">1:1 Mentorship</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td><span class="crs">✗</span></td></tr>
+            <tr><td class="feat-n">Structured 20-Week Curriculum</td><td><span class="chk">✓</span></td><td>Scattered</td><td>Partial</td></tr>
+            <tr><td class="feat-n">Algo Trading Included</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td>Extra cost</td></tr>
+            <tr><td class="feat-n">Lifetime Community Access</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td>Limited</td></tr>
+            <tr><td class="feat-n">2-Year Recording Access</td><td><span class="chk">✓</span></td><td><span class="crs">✗</span></td><td>Rarely</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORS -->
+<section class="sec" id="mentors">
+  <div class="W">
+    <div class="tc rv">
+      <span class="label">Our Expert Mentors</span>
+      <h2>Learn from Those Who<br>Trade <em>Every Day</em></h2>
+      <p class="sub" style="margin-top:.65rem">SEBI registered & NISM certified — active market practitioners, not just teachers.</p>
+    </div>
+    <div class="mgrid">
+      <div class="mcard rv d1"><div class="mav" style="background:linear-gradient(135deg,#1ac962,#0d8f3f);color:#0b0d1a"><img src="https://www.tradeneetiacademy.com/Parasmsir.png" alt="Param Sir" onerror="this.style.display='none';this.parentNode.textContent='PS'"></div><div class="mn">Param Sir</div><div class="mt">Founder & Sr. Mentor</div><div class="ms">Technical Analysis & Options</div><div class="my">10+ Years</div></div>
+      <div class="mcard rv d2"><div class="mav" style="background:linear-gradient(135deg,#3a86ff,#1a56db)"><img src="https://www.tradeneetiacademy.com/Chahat aggrawal.jpeg" alt="Chahat" onerror="this.style.display='none';this.parentNode.textContent='CA'"></div><div class="mn">Chahat Agrawal</div><div class="mt">SEBI Reg. Analyst</div><div class="ms">Equity Research & F&O</div><div class="my">8+ Years</div></div>
+      <div class="mcard rv d3"><div class="mav" style="background:linear-gradient(135deg,#f7b731,#e67e22);color:#0b0d1a"><img src="https://www.tradeneetiacademy.com/Whyus02.jpg" alt="Aakash Sir" onerror="this.style.display='none';this.parentNode.textContent='AK'"></div><div class="mn">Aakash Sir</div><div class="mt">Strategy Expert</div><div class="ms">Intraday & Swing</div><div class="my">7+ Years</div></div>
+      <div class="mcard rv d4"><div class="mav" style="background:linear-gradient(135deg,#ff6b9d,#c0392b)"><img src="https://www.tradeneetiacademy.com/Sachin birla.jpeg" alt="Sachin" onerror="this.style.display='none';this.parentNode.textContent='SB'"></div><div class="mn">Sachin Birla</div><div class="mt">Registered Analyst</div><div class="ms">Equity Research & F&O</div><div class="my">8+ Years</div></div>
+      <div class="mcard rv d5"><div class="mav" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);color:#0b0d1a"><img src="https://www.tradeneetiacademy.com/Saurav Sir.jpeg" alt="Saurav Sir" onerror="this.style.display='none';this.parentNode.textContent='SS'"></div><div class="mn">Saurav Sir</div><div class="mt">Currency & Commodity</div><div class="ms">Forex & Commodities</div><div class="my">8+ Years</div></div>
+    </div>
+    <div class="cert-row rv"><span class="cpill">✓ All Mentors SEBI Registered</span><span class="cpill">✓ NISM Certified</span><span class="cpill">✓ Active Market Traders</span></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec hiw-bg">
+  <div class="W">
+    <div class="tc rv"><span class="label">How It Works</span><h2>Your journey from<br>application to <em>profit</em></h2></div>
+    <div class="hiw-grid">
+      <div class="hstep rv d1"><div class="hnum">1</div><h3>Apply</h3><p>Fill a short application. We review within 24 hours and schedule a quick intro call.</p></div>
+      <div class="hstep rv d2"><div class="hnum">2</div><h3>Learn</h3><p>Join live cohort sessions, complete structured modules, and build your foundation.</p></div>
+      <div class="hstep rv d3"><div class="hnum">3</div><h3>Practice</h3><p>Apply skills in live markets with mentor oversight, journal reviews, and weekly feedback.</p></div>
+      <div class="hstep rv d4"><div class="hnum">4</div><h3>Perform</h3><p>Graduate with your own strategy, proven process, and a network of trading peers.</p></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- DOWNLOAD BROCHURE (Scaler/Mesa inspired) -->
+<section class="sec brochure-sec">
+  <div class="W">
+    <div class="brochure-wrap rv">
+      <div class="brochure-left">
+        <span class="label">Free Programme Guide</span>
+        <h2>Get the complete<br>Tradeneeti <em>brochure</em></h2>
+        <p class="sub" style="margin-top:.65rem">Curriculum details, fee structure, batch schedule, and everything you need to make an informed decision.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:.75rem;flex-wrap:wrap">
+          <a href="https://wa.me/916206256034?text=Please send me the Tradeneeti brochure" target="_blank" class="btn btn-g btn-md">📄 Download Brochure</a>
+          <a href="https://wa.me/916206256034?text=I want to schedule a counselling call" target="_blank" class="btn btn-o btn-md">💬 Talk to Counsellor</a>
+        </div>
+      </div>
+      <div class="brochure-right">
+        <div class="brochure-item"><div class="bico">📋</div><div class="btext"><h4>Full Curriculum</h4><p>Module-wise breakdown</p></div></div>
+        <div class="brochure-item"><div class="bico">💰</div><div class="btext"><h4>Fee Structure</h4><p>Pricing + EMI options</p></div></div>
+        <div class="brochure-item"><div class="bico">📅</div><div class="btext"><h4>Batch Schedule</h4><p>Upcoming cohort dates</p></div></div>
+        <div class="brochure-item"><div class="bico">🏆</div><div class="btext"><h4>Student Results</h4><p>Real outcome data</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq-sec" id="faq">
+  <div class="W">
+    <div class="faq-inner">
+      <div class="faq-left rvl">
+        <span class="label-d">FAQ</span>
+        <h2 style="color:var(--ink)">Frequently Asked<br><em style="color:var(--gd)">Questions</em></h2>
+        <p class="sub" style="color:#555;margin-bottom:1.8rem">Have more questions? <a href="https://wa.me/916206256034" target="_blank" style="color:var(--gd);font-weight:700">Chat on WhatsApp →</a></p>
+        <div class="faq-cta">
+          <h3>Still not sure?</h3>
+          <p>Talk to a programme advisor — no pressure, just clarity.</p>
+          <a href="https://wa.me/916206256034?text=Hi, want to know more about Tradeneeti" target="_blank" class="btn btn-g btn-sm" style="display:inline-flex">Schedule a Free Call</a>
+        </div>
+      </div>
+      <div class="faq-list rvr" style="transition-delay:.1s">
+        <div class="fi open" onclick="toggleFaq(this)"><div class="fq">Do I need prior trading experience? <span class="fqico">+</span></div><div class="fa">No. Our courses are designed for all levels — from complete beginners to experienced traders looking to become more systematic. Dedicated beginner modules cover all fundamentals.</div></div>
+        <div class="fi" onclick="toggleFaq(this)"><div class="fq">Are the mentors actually SEBI registered? <span class="fqico">+</span></div><div class="fa">Yes. Tradeneeti Academy (OPC) Pvt. Ltd. is SEBI registered (INH000013925). Our faculty hold NISM certifications and are active market practitioners — not just instructors.</div></div>
+        <div class="fi" onclick="toggleFaq(this)"><div class="fq">What is the programme fee? <span class="fqico">+</span></div><div class="fa">Programme fees vary by course. Reach out on WhatsApp or fill the application form for current pricing and EMI options. Early-bird discounts are available each cohort.</div></div>
+        <div class="fi" onclick="toggleFaq(this)"><div class="fq">Are live classes recorded? <span class="fqico">+</span></div><div class="fa">Yes. All live sessions are recorded and available for 2 years. Attending live gives you real-time Q&A access — but you'll never miss content.</div></div>
+        <div class="fi" onclick="toggleFaq(this)"><div class="fq">Will I be able to trade independently after? <span class="fqico">+</span></div><div class="fa">That's the goal. By the end you'll have your own backtested strategy, a clear risk management process, and the mental framework to trade consistently. Many students start generating returns within months.</div></div>
+        <div class="fi" onclick="toggleFaq(this)"><div class="fq">Is there support after the programme ends? <span class="fqico">+</span></div><div class="fa">Yes. Graduates get lifetime access to the Tradeneeti alumni community, WhatsApp support groups with mentors, and access to periodic market analysis and strategy updates.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-sec" id="cta">
+  <div class="W" style="position:relative;z-index:1">
+    <div class="rv">
+      <span class="label">Cohort 7 Now Open</span>
+      <h2>Start Your Trading<br><em>Education</em> Today</h2>
+      <p class="sub">Join 5,000+ traders who've transformed their approach to the markets. Applications reviewed within 24 hours.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/916206256034?text=Hi, I want to apply for Tradeneeti Cohort 7" target="_blank" class="btn btn-g btn-xl">Apply for Cohort 7 →</a>
+        <a href="tel:+916206256034" class="btn btn-o btn-xl">📞 +91 62062 56034</a>
+      </div>
+      <p class="cta-note">Next intake: June 2026 · Limited cohort seats · SEBI Reg. INH000013925</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="W">
+    <div class="ft-grid">
+      <div>
+        <div class="ftlogo">Trade<span>neeti</span></div>
+        <p class="fttag">Empowering traders with world-class structured education and expert mentorship across India.</p>
+        <div class="ftcontact">
+          <a href="tel:+916206256034">📞 +91 62062 56034</a>
+          <a href="mailto:contact@tradeneeti.com">✉ contact@tradeneeti.com</a>
+          <span class="sebi-r">SEBI Reg: INH000013925</span>
+        </div>
+      </div>
+      <div class="ftcol"><h5>Company</h5><ul><li><a href="https://www.tradeneetiacademy.com/about">About Us</a></li><li><a href="https://www.tradeneetiacademy.com/mentors">Our Mentors</a></li><li><a href="https://www.tradeneetiacademy.com/contact">Careers</a></li><li><a href="https://www.tradeneetiacademy.com/contact">Contact</a></li></ul></div>
+      <div class="ftcol"><h5>Courses</h5><ul><li><a href="#">Forex Trading</a></li><li><a href="#">Fundamental Analysis</a></li><li><a href="#">Technical & Options</a></li><li><a href="https://www.tradeneetiacademy.com/courses">All Courses</a></li></ul></div>
+      <div class="ftcol"><h5>Legal</h5><ul><li><a href="https://www.tradeneetiacademy.com/terms">Terms of Service</a></li><li><a href="https://www.tradeneetiacademy.com/privacy">Privacy Policy</a></li><li><a href="https://www.tradeneetiacademy.com/refund">Refund Policy</a></li></ul></div>
+    </div>
+    <p class="ft-disc"><strong>Disclaimer:</strong> Investing in securities is subject to market risk. Past performance is not indicative of future performance. The information provided is for educational purposes only. We do not guarantee specific returns. Please consult a qualified financial advisor before making investment decisions. CIN: U85500BR2025OPC075765</p>
+    <div class="ft-bot"><p class="ft-copy">© 2025 Tradeneeti Academy (OPC) Pvt. Ltd. All rights reserved.</p><p class="ft-copy">Built for serious traders 📈</p></div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA BAR -->
+<div class="mob-cta-bar">
+  <a href="https://wa.me/916206256034?text=Hi, I want to apply for Tradeneeti" target="_blank" class="btn btn-g btn-md" style="width:100%">Apply Now — Cohort 7</a>
+  <a href="tel:+916206256034" class="btn btn-o btn-md" style="padding:.75rem 1rem">📞</a>
+</div>
+
+<script>
+/* ── Banner & nav positioning ─────────────── */
+const $banner = document.getElementById('banner');
+const $nav    = document.getElementById('nav');
+const $drawer = document.getElementById('drawer');
+const BH = () => $banner.getBoundingClientRect().height;
+
+function positionNav(){
+  const scrolled = window.scrollY > 60;
+  const bh = scrolled ? 0 : BH();
+  $nav.style.top = bh + 'px';
+  if(scrolled){ $banner.style.opacity='0'; $banner.style.transform='translateY(-100%)'; }
+  else { $banner.style.opacity='1'; $banner.style.transform='none'; }
+  $drawer.style.top = (parseInt($nav.style.top||0) + 60) + 'px';
+}
+positionNav();
+window.addEventListener('scroll', positionNav, {passive:true});
+window.addEventListener('resize', positionNav);
+
+/* ── Drawer ────────────────────────────────── */
+const $ham = document.getElementById('ham');
+$ham.addEventListener('click', ()=>{ $ham.classList.toggle('open'); $drawer.classList.toggle('open'); document.body.style.overflow = $drawer.classList.contains('open')?'hidden':''; });
+document.getElementById('drawer-close').addEventListener('click', closeDr);
+function closeDr(){ $ham.classList.remove('open'); $drawer.classList.remove('open'); document.body.style.overflow=''; }
+$drawer.addEventListener('click', e=>{ if(e.target===$drawer) closeDr(); });
+
+/* ── Accordion ─────────────────────────────── */
+function toggleAcc(item){ document.querySelectorAll('.ai').forEach(i=>{ if(i!==item) i.classList.remove('open'); }); item.classList.toggle('open'); }
+
+/* ── FAQ ────────────────────────────────────── */
+function toggleFaq(item){ document.querySelectorAll('.fi').forEach(i=>{ if(i!==item) i.classList.remove('open'); }); item.classList.toggle('open'); }
+
+/* ── Scroll reveal ──────────────────────────── */
+const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:.08, rootMargin:'0px 0px -20px 0px' });
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>io.observe(el));
+
+/* ── Stat counters ──────────────────────────── */
+function countUp(el, target, suffix){
+  let s=0; const d=1400;
+  const step=ts=>{ if(!s)s=ts; const p=Math.min((ts-s)/d,1); const e=1-Math.pow(1-p,3); el.innerHTML=Math.floor(e*target).toLocaleString('en-IN')+'<span>'+suffix+'</span>'; if(p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const sio = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting && !e.target.dataset.done){ e.target.dataset.done='1'; const n=e.target.querySelector('.stat-n'); const v=n.dataset.val; const s=n.dataset.suf; if(v) countUp(n,parseInt(v),s||''); } }); },{ threshold:.4 });
+document.querySelectorAll('.stat').forEach(el=>sio.observe(el));
+
+/* ── Office video ───────────────────────────── */
+function playOffice(wrap){
+  /* Replace 'YOUR_VIDEO_ID' with your YouTube video ID */
+  const id = 'YOUR_VIDEO_ID';
+  if(id === 'YOUR_VIDEO_ID'){ alert('Add your YouTube video ID in the playOffice function'); return; }
+  wrap.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/'+id+'?autoplay=1" frameborder="0" allowfullscreen style="position:absolute;inset:0"></iframe>';
+}
+</script>
+</body>
+</html>
